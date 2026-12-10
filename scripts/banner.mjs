@@ -1,9 +1,9 @@
 // Builds the GitHub profile banner: light and dark themes, each animated and static.
-// Run: node generate.mjs  (writes the four SVGs into assets/)
+// Run: node scripts/banner.mjs  (writes the four SVGs into assets/)
 // Pure SVG + SMIL, no scripts, fonts or images, so it renders inside an <img> on GitHub.
 import { writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
+import { THEMES, SANS, MONO, ASSETS, esc, num } from './theme.mjs'
 
 // ---- Content: edit these, then re-run ----
 const GREETING = 'Hello, I am'
@@ -12,32 +12,12 @@ const ROLES = ['Computer Science student', 'Full-stack developer', 'AI engineer'
 const STATIC_TAGLINE = 'Computer Science student · Full-stack & AI engineering'
 const STATUS = ['Open to opportunities', 'Based in Phnom Penh']
 
-// ---- Palette (matches the portfolio's tokens) ----
-const THEMES = {
-  light: {
-    bgFrom: '#fff7fb', bgMid: '#ffffff', bgTo: '#ebe4fb',
-    glowPink: '#fbd3e6', glowLavender: '#ddd0fb', border: '#e7dff2',
-    ink: '#283447', muted: '#475569', accent: '#be185d',
-    nameFrom: '#be3a78', nameTo: '#6d28d9',
-    pink: '#ec4899', violet: '#8b5cf6',
-    pill: '#ffffff', pillOpacity: 0.8, shimmerOpacity: 0.65,
-  },
-  dark: {
-    bgFrom: '#191724', bgMid: '#101827', bgTo: '#1e1a33',
-    glowPink: '#3a2140', glowLavender: '#2d2452', border: '#2c3850',
-    ink: '#edf2fa', muted: '#c0ccdd', accent: '#f9a8d4',
-    nameFrom: '#f49ac4', nameTo: '#c4b5fd',
-    pink: '#f9a8d4', violet: '#c4b5fd',
-    pill: '#202c40', pillOpacity: 0.9, shimmerOpacity: 0.45,
-  },
-}
+// Colours and fonts live in ./theme.mjs.
 
 // ---- Layout ----
 const W = 1000
 const H = 250
 const LEFT = 64
-const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 const ROLE_SIZE = 22
 const ROLE_Y = 190
 // textLength pins every glyph to this advance, so the typing clip and caret line up in any monospace font.
@@ -50,9 +30,6 @@ const TYPE = 0.09
 const ERASE = 0.04
 const HOLD = 1.8
 const GAP = 0.45
-
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const num = (n) => +n.toFixed(2)
 
 // One shared loop: each role types, holds, erases, then hands over to the next.
 // Returns per-role [time, width] steps and the total loop length.
@@ -234,7 +211,7 @@ function banner(theme, animated) {
 `
 }
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), 'assets')
+const outDir = ASSETS
 for (const theme of Object.keys(THEMES)) {
   writeFileSync(join(outDir, `banner-${theme}.svg`), banner(theme, true))
   writeFileSync(join(outDir, `banner-${theme}-static.svg`), banner(theme, false))
