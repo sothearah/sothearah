@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // ---- Content: edit these, then re-run ----
-const GREETING = 'Hello, I am'
+const GREETING = 'This is'
 const NAME = 'Phorn Sotheara'
 const ROLES = ['Computer Science student', 'Full-stack developer', 'AI engineer', 'Data analytics enthusiast']
 const STATIC_TAGLINE = 'Computer Science student · Full-stack & AI engineering'
