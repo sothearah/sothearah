@@ -10,7 +10,7 @@ const GREETING = 'Hello, I am'
 const NAME = 'Phorn Sotheara'
 const ROLES = ['Computer Science student', 'Full-stack developer', 'AI engineer', 'Data analytics enthusiast']
 const STATIC_TAGLINE = 'Computer Science student · Full-stack & AI engineering'
-const STATUS = ['Open to opportunities', 'Based in Phnom Penh']
+const STATUS = 'Based in Phnom Penh'
 
 // ---- Palette (matches the portfolio's tokens) ----
 const THEMES = {
@@ -167,21 +167,14 @@ function orbit(c, animated) {
     </g>`
 }
 
-// Pill in the top right: two status lines cross-fading (text swap), with a colour-shimmering dot.
+// Pill in the top right: one status line, with a colour-shimmering dot.
 function status(c, animated) {
-  const pillW = 236
+  const pillW = 200
   const px = RING.x - pillW / 2
-  // One fades fully out before the other fades in, so the two lines never overlap.
-  const fade = ([keyTimes, values]) => animated
-    ? `<animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="${keyTimes}" values="${values}"/>`
-    : ''
-  const label = (text, timing, opacity) =>
-    `<text x="${px + 40}" y="54" font-family="${SANS}" font-size="14" font-weight="500" fill="${c.muted}" opacity="${opacity}">${esc(text)}${fade(timing)}</text>`
   return `
     <rect x="${px}" y="32" width="${pillW}" height="34" rx="17" fill="${c.pill}" fill-opacity="${c.pillOpacity}" stroke="${c.border}"/>
     <circle cx="${px + 24}" cy="49" r="5" fill="${c.pink}">${animated ? `<animate attributeName="fill" dur="4s" repeatCount="indefinite" values="${c.pink};${c.violet};${c.pink}"/>` : ''}</circle>
-    ${label(STATUS[0], ['0;0.44;0.47;0.97;1', '1;1;0;0;1'], 1)}
-    ${animated ? label(STATUS[1], ['0;0.47;0.5;0.94;0.97;1', '0;0;1;1;0;0'], 0) : ''}`
+    <text x="${px + 40}" y="54" font-family="${SANS}" font-size="14" font-weight="500" fill="${c.muted}">${esc(STATUS)}</text>`
 }
 
 function heading(c, animated) {
@@ -223,7 +216,7 @@ function roles(c, animated) {
 
 function banner(theme, animated) {
   const c = THEMES[theme]
-  const description = `${GREETING} ${NAME}. ${ROLES.join(', ')}. ${STATUS.join('. ')}.`
+  const description = `${GREETING} ${NAME}. ${ROLES.join(', ')}. ${STATUS}.`
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc">
   <title id="title">${esc(`${NAME} – GitHub profile banner`)}</title>
   <desc id="desc">${esc(description)}</desc>${defs(c, animated)}

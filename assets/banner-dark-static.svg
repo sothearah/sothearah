@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="title desc">
   <title id="title">Phorn Sotheara – GitHub profile banner</title>
-  <desc id="desc">Hello, I am Phorn Sotheara. Computer Science student, Full-stack developer, AI engineer, Data analytics enthusiast. Open to opportunities. Based in Phnom Penh.</desc>
+  <desc id="desc">Hello, I am Phorn Sotheara. Computer Science student, Full-stack developer, AI engineer, Data analytics enthusiast. Based in Phnom Penh.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#191724"/>
@@ -57,10 +57,9 @@
       <circle cx="55.38" cy="-55.38" r="4" fill="#f9a8d4" filter="url(#soft-glow)"/>
       <circle cx="-43.5" cy="25" r="3" fill="#c4b5fd" filter="url(#soft-glow)"/>
     </g>
-    <rect x="732" y="32" width="236" height="34" rx="17" fill="#202c40" fill-opacity="0.9" stroke="#2c3850"/>
-    <circle cx="756" cy="49" r="5" fill="#f9a8d4"></circle>
-    <text x="772" y="54" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#c0ccdd" opacity="1">Open to opportunities</text>
-    
+    <rect x="750" y="32" width="200" height="34" rx="17" fill="#202c40" fill-opacity="0.9" stroke="#2c3850"/>
+    <circle cx="774" cy="49" r="5" fill="#f9a8d4"></circle>
+    <text x="790" y="54" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#c0ccdd">Based in Phnom Penh</text>
     <text x="64" y="82" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#c0ccdd">Hello, I am</text>
     <text x="64" y="140" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="url(#name)">Phorn Sotheara</text>
     
