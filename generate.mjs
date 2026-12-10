@@ -1,4 +1,4 @@
-// Builds the GitHub profile banner: light and dark themes, each animated and static.
+// Builds the GitHub profile banner: light and dark themes, both animated.
 // Run: node generate.mjs  (writes the four SVGs into assets/)
 // Pure SVG + SMIL, no scripts, fonts or images, so it renders inside an <img> on GitHub.
 import { writeFileSync } from 'node:fs'
@@ -230,6 +230,5 @@ function banner(theme, animated) {
 const outDir = join(dirname(fileURLToPath(import.meta.url)), 'assets')
 for (const theme of Object.keys(THEMES)) {
   writeFileSync(join(outDir, `banner-${theme}.svg`), banner(theme, true))
-  writeFileSync(join(outDir, `banner-${theme}-static.svg`), banner(theme, false))
 }
-console.log('Wrote banner-{light,dark}{,-static}.svg to', outDir)
+console.log('Wrote banner-{light,dark}.svg to', outDir)
