@@ -29,6 +29,7 @@ jobs:
           date -u '+%Y-%m-%d %H:%M UTC' >> .github/daily.log
           git add .github/daily.log
           git commit -m "Daily log $(date -u +%Y-%m-%d)"
+          git pull --rebase -q origin main
           git push
       - name: Rebuild streak card
         run: node streak.mjs
@@ -41,4 +42,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update streak card"
+          git pull --rebase -q origin main
           git push
