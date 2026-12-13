@@ -1,0 +1,44 @@
+name: Daily commit
+
+# One commit a day, authored as sothearah (via the GitHub no-reply address) so it
+# counts on the contribution graph; then the streak card is rebuilt to include it.
+on:
+  schedule:
+    - cron: '37 1 * * *' # 01:37 UTC = 08:37 in Phnom Penh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: streak
+  cancel-in-progress: false
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Daily commit as sothearah
+        run: |
+          git config user.name "Phorn Sotheara"
+          git config user.email "177141170+sothearah@users.noreply.github.com"
+          date -u '+%Y-%m-%d %H:%M UTC' >> .github/daily.log
+          git add .github/daily.log
+          git commit -m "Daily log $(date -u +%Y-%m-%d)"
+          git push
+      - name: Rebuild streak card
+        run: node streak.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit card if changed
+        run: |
+          git add assets/streak-*.svg
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update streak card"
+          git push
