@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="356" viewBox="0 0 1000 356" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal session introducing Phorn Sotheara</title>
+  <desc id="desc">sotheara ~ $ whoami
+Phorn Sotheara · Computer Science student at RUPP
+sotheara ~ $ cat focus.txt
+AI engineering · Data analytics · Full-stack development
+sotheara ~ $ ls projects/
+SnapPOS/   CamFinSight/   ISTEM/
+sotheara ~ $ echo $STATUS
+Open to opportunities · Phnom Penh, Cambodia</desc>
+  <defs>
+    <clipPath id="window"><rect width="1000" height="356" rx="16"/></clipPath>
+    <radialGradient id="glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#2a1f3d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#window)">
+    <rect width="1000" height="356" fill="#111827"/>
+    <rect width="1000" height="356" fill="url(#glow)"/>
+    <rect width="1000" height="44" fill="#1a2234"/>
+    <line x1="0" y1="44" x2="1000" y2="44" stroke="#2c3850"/>
+    <circle cx="28" cy="22" r="6" fill="#f9a8d4"/><circle cx="48" cy="22" r="6" fill="#d8b4fe"/><circle cx="68" cy="22" r="6" fill="#a78bfa"/>
+    <text x="500" y="27" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#adbcd0">sotheara@github: ~</text>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="355" rx="15.5" fill="none" stroke="#2c3850"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18">
+    <text x="32" y="90" fill="#f9a8d4" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="90" fill="#c4b5fd" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="90" fill="#8394ad" textLength="10.8" lengthAdjust="spacing">$</text>
+    <text x="32" y="150" fill="#f9a8d4" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="150" fill="#c4b5fd" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="150" fill="#8394ad" textLength="10.8" lengthAdjust="spacing">$</text>
+    <text x="32" y="210" fill="#f9a8d4" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="210" fill="#c4b5fd" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="210" fill="#8394ad" textLength="10.8" lengthAdjust="spacing">$</text>
+    <text x="32" y="270" fill="#f9a8d4" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="270" fill="#c4b5fd" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="270" fill="#8394ad" textLength="10.8" lengthAdjust="spacing">$</text>
+    <text x="32" y="330" fill="#f9a8d4" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="330" fill="#c4b5fd" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="330" fill="#8394ad" textLength="10.8" lengthAdjust="spacing">$</text>
+    <text x="172.4" y="90" fill="#edf2fa" font-weight="700" textLength="64.8" lengthAdjust="spacing">whoami</text>
+    <text x="172.4" y="150" fill="#edf2fa" font-weight="700" textLength="140.4" lengthAdjust="spacing">cat focus.txt</text>
+    <text x="172.4" y="210" fill="#edf2fa" font-weight="700" textLength="129.6" lengthAdjust="spacing">ls projects/</text>
+    <text x="172.4" y="270" fill="#edf2fa" font-weight="700" textLength="129.6" lengthAdjust="spacing">echo $STATUS</text>
+    <text x="32" y="120" fill="#edf2fa" font-weight="700" textLength="151.2" lengthAdjust="spacing">Phorn Sotheara</text><text x="194" y="120" fill="#c0ccdd" textLength="367.2" lengthAdjust="spacing">· Computer Science student at RUPP</text>
+    <text x="32" y="180" fill="#c0ccdd" textLength="604.8" lengthAdjust="spacing">AI engineering · Data analytics · Full-stack development</text>
+    <text x="32" y="240" fill="#c4b5fd" font-weight="700" textLength="86.4" lengthAdjust="spacing">SnapPOS/</text><text x="150.8" y="240" fill="#c4b5fd" font-weight="700" textLength="129.6" lengthAdjust="spacing">CamFinSight/</text><text x="312.8" y="240" fill="#c4b5fd" font-weight="700" textLength="64.8" lengthAdjust="spacing">ISTEM/</text>
+    <text x="32" y="300" fill="#edf2fa" font-weight="700" textLength="226.8" lengthAdjust="spacing">Open to opportunities</text><text x="269.6" y="300" fill="#c0ccdd" textLength="237.6" lengthAdjust="spacing">· Phnom Penh, Cambodia</text>
+    <rect x="173.4" y="314" width="5.94" height="22" rx="1.5" fill="#f9a8d4" opacity="0.85"/>
+  </g>
+</svg>

@@ -9,14 +9,15 @@ const USER = process.env.STREAK_USER || 'sothearah'
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
 if (!TOKEN) throw new Error('Set GITHUB_TOKEN (or GH_TOKEN) to a GitHub token.')
 
+// Same palette as the banner (generate.mjs): pink accent, pink-to-violet gradient.
 const THEMES = {
   dark: {
-    bg: '#0d1117', number: '#f0f6fc', label: '#e6edf3', date: '#9da7b3',
-    divider: '#c9d1d9', ring: '#5eaed6', fire: '#eb6a4b', accent: '#5eaed6',
+    bg: '#101827', border: '#2c3850', number: '#edf2fa', label: '#edf2fa', date: '#c0ccdd',
+    divider: '#2c3850', ringFrom: '#f49ac4', ringTo: '#c4b5fd', fire: '#f9a8d4', accent: '#f9a8d4',
   },
   light: {
-    bg: '#ffffff', number: '#1f2328', label: '#1f2328', date: '#59636e',
-    divider: '#d0d7de', ring: '#3a8fc2', fire: '#e5533d', accent: '#2f7fb3',
+    bg: '#ffffff', border: '#e7dff2', number: '#283447', label: '#283447', date: '#475569',
+    divider: '#e7dff2', ringFrom: '#be3a78', ringTo: '#6d28d9', fire: '#be185d', accent: '#be185d',
   },
 }
 
@@ -119,16 +120,17 @@ function svg(s, t) {
     @media (prefers-reduced-motion: reduce) { .fade, .fire { animation: none; opacity: 1; } .ring { animation: none; stroke-dashoffset: 0; } }
   </style>
   <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.ringFrom}"/><stop offset="1" stop-color="${t.ringTo}"/></linearGradient>
     <mask id="gap"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="247.5" cy="31" r="13" fill="#000"/></mask>
   </defs>
-  <rect width="${W}" height="${H}" rx="6" fill="${t.bg}"/>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
   <line x1="165" y1="28" x2="165" y2="170" stroke="${t.divider}" stroke-width="1"/>
   <line x1="330" y1="28" x2="330" y2="170" stroke="${t.divider}" stroke-width="1"/>
   ${side(82.5, n(s.total), 'Total Contributions', `${fmt(s.first, year, true)} - Present`, 0.3)}
   <g mask="url(#gap)">
-    <circle class="ring" cx="247.5" cy="71" r="40" fill="none" stroke="${t.ring}" stroke-width="5" transform="rotate(-90 247.5 71)"/>
+    <circle class="ring" cx="247.5" cy="71" r="40" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 247.5 71)"/>
   </g>
-  <path class="fire" d="${FIRE}" fill="${t.fire}" transform="translate(235.5 19)"/>
+  <g class="fire"><path d="${FIRE}" fill="${t.fire}" transform="translate(235.5 19)"/></g>
   <g style="animation-delay:.6s" class="fade">
     <text x="247.5" y="81" class="num">${s.current.length}</text>
     <text x="247.5" y="140" class="lbl" style="font-weight:700;fill:${t.accent}">Current Streak</text>

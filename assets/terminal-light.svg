@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="356" viewBox="0 0 1000 356" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal session introducing Phorn Sotheara</title>
+  <desc id="desc">sotheara ~ $ whoami
+Phorn Sotheara · Computer Science student at RUPP
+sotheara ~ $ cat focus.txt
+AI engineering · Data analytics · Full-stack development
+sotheara ~ $ ls projects/
+SnapPOS/   CamFinSight/   ISTEM/
+sotheara ~ $ echo $STATUS
+Open to opportunities · Phnom Penh, Cambodia</desc>
+  <defs>
+    <clipPath id="window"><rect width="1000" height="356" rx="16"/></clipPath>
+    <radialGradient id="glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#fbe3ef"/><stop offset="1" stop-color="#fbe3ef" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#window)">
+    <rect width="1000" height="356" fill="#ffffff"/>
+    <rect width="1000" height="356" fill="url(#glow)"/>
+    <rect width="1000" height="44" fill="#f6f1fd"/>
+    <line x1="0" y1="44" x2="1000" y2="44" stroke="#e7dff2"/>
+    <circle cx="28" cy="22" r="6" fill="#f9a8d4"/><circle cx="48" cy="22" r="6" fill="#d8b4fe"/><circle cx="68" cy="22" r="6" fill="#c4b5fd"/>
+    <text x="500" y="27" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#526177">sotheara@github: ~</text>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="355" rx="15.5" fill="none" stroke="#e7dff2"/>
+  <defs>
+    <clipPath id="cmd-0"><rect x="172.4" y="72" width="0" height="30"><animate attributeName="width" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.07640;0.08149;0.08659;0.09168;0.09677;0.10187;1.00000" values="0;10.8;21.6;32.4;43.2;54;64.8;0"/></rect></clipPath>
+    <clipPath id="cmd-1"><rect x="172.4" y="132" width="0" height="30"><animate attributeName="width" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.20204;0.20713;0.21222;0.21732;0.22241;0.22750;0.23260;0.23769;0.24278;0.24788;0.25297;0.25806;0.26316;1.00000" values="0;10.8;21.6;32.4;43.2;54;64.8;75.6;86.4;97.2;108;118.8;129.6;140.4;0"/></rect></clipPath>
+    <clipPath id="cmd-2"><rect x="172.4" y="192" width="0" height="30"><animate attributeName="width" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.36333;0.36842;0.37351;0.37861;0.38370;0.38879;0.39389;0.39898;0.40407;0.40917;0.41426;0.41935;1.00000" values="0;10.8;21.6;32.4;43.2;54;64.8;75.6;86.4;97.2;108;118.8;129.6;0"/></rect></clipPath>
+    <clipPath id="cmd-3"><rect x="172.4" y="252" width="0" height="30"><animate attributeName="width" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.51952;0.52462;0.52971;0.53480;0.53990;0.54499;0.55008;0.55518;0.56027;0.56537;0.57046;0.57555;1.00000" values="0;10.8;21.6;32.4;43.2;54;64.8;75.6;86.4;97.2;108;118.8;129.6;0"/></rect></clipPath>
+  </defs>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18">
+    <animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" keyTimes="0;0.94567;1" values="1;1;0"/>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.04075;1.00000" values="0;1;0"/><text x="32" y="90" fill="#be185d" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="90" fill="#6d28d9" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="90" fill="#64748b" textLength="10.8" lengthAdjust="spacing">$</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.16638;1.00000" values="0;1;0"/><text x="32" y="150" fill="#be185d" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="150" fill="#6d28d9" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="150" fill="#64748b" textLength="10.8" lengthAdjust="spacing">$</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.32767;1.00000" values="0;1;0"/><text x="32" y="210" fill="#be185d" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="210" fill="#6d28d9" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="210" fill="#64748b" textLength="10.8" lengthAdjust="spacing">$</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.48387;1.00000" values="0;1;0"/><text x="32" y="270" fill="#be185d" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="270" fill="#6d28d9" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="270" fill="#64748b" textLength="10.8" lengthAdjust="spacing">$</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.64007;1.00000" values="0;1;0"/><text x="32" y="330" fill="#be185d" font-weight="700" textLength="86.4" lengthAdjust="spacing">sotheara</text><text x="129.2" y="330" fill="#6d28d9" textLength="10.8" lengthAdjust="spacing">~</text><text x="150.8" y="330" fill="#64748b" textLength="10.8" lengthAdjust="spacing">$</text></g>
+    <text x="172.4" y="90" fill="#283447" font-weight="700" textLength="64.8" lengthAdjust="spacing" clip-path="url(#cmd-0)">whoami</text>
+    <text x="172.4" y="150" fill="#283447" font-weight="700" textLength="140.4" lengthAdjust="spacing" clip-path="url(#cmd-1)">cat focus.txt</text>
+    <text x="172.4" y="210" fill="#283447" font-weight="700" textLength="129.6" lengthAdjust="spacing" clip-path="url(#cmd-2)">ls projects/</text>
+    <text x="172.4" y="270" fill="#283447" font-weight="700" textLength="129.6" lengthAdjust="spacing" clip-path="url(#cmd-3)">echo $STATUS</text>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.12564;1.00000" values="0;1;0"/><text x="32" y="120" fill="#283447" font-weight="700" textLength="151.2" lengthAdjust="spacing">Phorn Sotheara</text><text x="194" y="120" fill="#475569" textLength="367.2" lengthAdjust="spacing">· Computer Science student at RUPP</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.28693;1.00000" values="0;1;0"/><text x="32" y="180" fill="#475569" textLength="604.8" lengthAdjust="spacing">AI engineering · Data analytics · Full-stack development</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.44312;1.00000" values="0;1;0"/><text x="32" y="240" fill="#6d28d9" font-weight="700" textLength="86.4" lengthAdjust="spacing">SnapPOS/</text><text x="150.8" y="240" fill="#6d28d9" font-weight="700" textLength="129.6" lengthAdjust="spacing">CamFinSight/</text><text x="312.8" y="240" fill="#6d28d9" font-weight="700" textLength="64.8" lengthAdjust="spacing">ISTEM/</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.59932;1.00000" values="0;1;0"/><text x="32" y="300" fill="#283447" font-weight="700" textLength="226.8" lengthAdjust="spacing">Open to opportunities</text><text x="269.6" y="300" fill="#475569" textLength="237.6" lengthAdjust="spacing">· Phnom Penh, Cambodia</text></g>
+    <rect x="173.4" y="74" width="5.94" height="22" rx="1.5" fill="#be185d" fill-opacity="0.85">
+      <animate attributeName="x" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.04075;0.07640;0.08149;0.08659;0.09168;0.09677;0.10187;0.16638;0.20204;0.20713;0.21222;0.21732;0.22241;0.22750;0.23260;0.23769;0.24278;0.24788;0.25297;0.25806;0.26316;0.32767;0.36333;0.36842;0.37351;0.37861;0.38370;0.38879;0.39389;0.39898;0.40407;0.40917;0.41426;0.41935;0.48387;0.51952;0.52462;0.52971;0.53480;0.53990;0.54499;0.55008;0.55518;0.56027;0.56537;0.57046;0.57555;0.64007;1.00000" values="173.4;173.4;184.2;195;205.8;216.6;227.4;238.2;173.4;184.2;195;205.8;216.6;227.4;238.2;249;259.8;270.6;281.4;292.2;303;313.8;173.4;184.2;195;205.8;216.6;227.4;238.2;249;259.8;270.6;281.4;292.2;303;173.4;184.2;195;205.8;216.6;227.4;238.2;249;259.8;270.6;281.4;292.2;303;173.4;173.4"/>
+      <animate attributeName="y" dur="14.72s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.00000;0.04075;0.07640;0.08149;0.08659;0.09168;0.09677;0.10187;0.16638;0.20204;0.20713;0.21222;0.21732;0.22241;0.22750;0.23260;0.23769;0.24278;0.24788;0.25297;0.25806;0.26316;0.32767;0.36333;0.36842;0.37351;0.37861;0.38370;0.38879;0.39389;0.39898;0.40407;0.40917;0.41426;0.41935;0.48387;0.51952;0.52462;0.52971;0.53480;0.53990;0.54499;0.55008;0.55518;0.56027;0.56537;0.57046;0.57555;0.64007;1.00000" values="74;74;74;74;74;74;74;74;134;134;134;134;134;134;134;134;134;134;134;134;134;134;194;194;194;194;194;194;194;194;194;194;194;194;194;254;254;254;254;254;254;254;254;254;254;254;254;254;314;74"/>
+      <set id="blink" attributeName="opacity" to="0" begin="0.55s;blink.end+0.55s" dur="0.55s"/>
+    </rect>
+  </g>
+</svg>
