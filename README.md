@@ -8,6 +8,6 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg">
-    <img src="./assets/streak-light.svg" width="495" alt="GitHub contribution streak: total contributions, current streak and longest streak">
+    <img src="./assets/streak-light.svg" width="330" alt="GitHub contribution streak: current streak and longest streak">
   </picture>
 </p>

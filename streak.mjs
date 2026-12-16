@@ -1,4 +1,4 @@
-// Builds the GitHub streak card (total contributions, current streak, longest streak).
+// Builds the GitHub streak card (current streak, longest streak).
 // Run: GITHUB_TOKEN=... node streak.mjs  (writes assets/streak-light.svg and assets/streak-dark.svg)
 // A daily GitHub Action (.github/workflows/streak.yml) re-runs this so the card stays live.
 import { writeFileSync } from 'node:fs'
@@ -54,9 +54,6 @@ async function contributionDays() {
 
 function stats(days) {
   const today = days[days.length - 1].date
-  const total = days.reduce((n, d) => n + d.count, 0)
-  const first = days.find((d) => d.count > 0)?.date ?? today
-
   let longest = { length: 0, start: today, end: today }
   let run = null
   for (const d of days) {
@@ -76,7 +73,7 @@ function stats(days) {
     while (i >= 0 && days[i].count > 0) { start = days[i].date; length++; i-- }
     current = { length, start, end }
   }
-  return { total, first, today, current, longest }
+  return { today, current, longest }
 }
 
 // ---- Drawing ----
@@ -93,7 +90,8 @@ const FIRE = 'M12 12.9l-2.13 2.09c-.56.56-.87 1.29-.87 2.07C9 18.68 10.35 20 12 
 
 function svg(s, t) {
   const year = Number(s.today.slice(0, 4))
-  const W = 495, H = 195
+  const W = 330, H = 195
+  const C = 82.5 // centre of the current-streak column
   const FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
   const side = (x, value, label, sub, delay) => `
   <g style="animation-delay:${delay}s" class="fade">
@@ -105,7 +103,7 @@ function svg(s, t) {
   const longestRange = s.longest.length ? range(s.longest.start, s.longest.end, year) : fmt(s.today, year)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
-  <title id="t">${n(s.total)} total contributions, current streak ${s.current.length} days, longest streak ${s.longest.length} days</title>
+  <title id="t">Current streak ${s.current.length} days, longest streak ${s.longest.length} days</title>
   <style>
     text { font-family: ${FONT}; text-anchor: middle; }
     .num { font-size: 28px; font-weight: 700; fill: ${t.number}; }
@@ -113,7 +111,7 @@ function svg(s, t) {
     .date { font-size: 12px; font-weight: 400; fill: ${t.date}; }
     .fade { opacity: 0; animation: fade .6s ease-out forwards; }
     .ring { stroke-dasharray: 252; stroke-dashoffset: 252; animation: draw 1.1s .2s ease-out forwards; }
-    .fire { opacity: 0; animation: pop .5s 1.1s ease-out forwards; transform-origin: 247.5px 31px; transform-box: view-box; }
+    .fire { opacity: 0; animation: pop .5s 1.1s ease-out forwards; transform-origin: ${C}px 31px; transform-box: view-box; }
     @keyframes fade { to { opacity: 1; } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes pop { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
@@ -121,22 +119,20 @@ function svg(s, t) {
   </style>
   <defs>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.ringFrom}"/><stop offset="1" stop-color="${t.ringTo}"/></linearGradient>
-    <mask id="gap"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="247.5" cy="31" r="13" fill="#000"/></mask>
+    <mask id="gap"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${C}" cy="31" r="13" fill="#000"/></mask>
   </defs>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
   <line x1="165" y1="28" x2="165" y2="170" stroke="${t.divider}" stroke-width="1"/>
-  <line x1="330" y1="28" x2="330" y2="170" stroke="${t.divider}" stroke-width="1"/>
-  ${side(82.5, n(s.total), 'Total Contributions', `${fmt(s.first, year, true)} - Present`, 0.3)}
   <g mask="url(#gap)">
-    <circle class="ring" cx="247.5" cy="71" r="40" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 247.5 71)"/>
+    <circle class="ring" cx="${C}" cy="71" r="40" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 ${C} 71)"/>
   </g>
-  <g class="fire"><path d="${FIRE}" fill="${t.fire}" transform="translate(235.5 19)"/></g>
-  <g style="animation-delay:.6s" class="fade">
-    <text x="247.5" y="81" class="num">${s.current.length}</text>
-    <text x="247.5" y="140" class="lbl" style="font-weight:700;fill:${t.accent}">Current Streak</text>
-    <text x="247.5" y="164" class="date">${currentRange}</text>
+  <g class="fire"><path d="${FIRE}" fill="${t.fire}" transform="translate(${C - 12} 19)"/></g>
+  <g style="animation-delay:.3s" class="fade">
+    <text x="${C}" y="81" class="num">${s.current.length}</text>
+    <text x="${C}" y="140" class="lbl" style="font-weight:700;fill:${t.accent}">Current Streak</text>
+    <text x="${C}" y="164" class="date">${currentRange}</text>
   </g>
-  ${side(412.5, n(s.longest.length), 'Longest Streak', longestRange, 0.9)}
+  ${side(247.5, n(s.longest.length), 'Longest Streak', longestRange, 0.6)}
 </svg>
 `
 }
@@ -144,4 +140,4 @@ function svg(s, t) {
 const s = stats(await contributionDays())
 const out = join(dirname(fileURLToPath(import.meta.url)), 'assets')
 for (const [name, theme] of Object.entries(THEMES)) writeFileSync(join(out, `streak-${name}.svg`), svg(s, theme))
-console.log(`total ${s.total} since ${s.first}; current ${s.current.length} (${s.current.start}..${s.current.end}); longest ${s.longest.length} (${s.longest.start}..${s.longest.end})`)
+console.log(`current ${s.current.length} (${s.current.start}..${s.current.end}); longest ${s.longest.length} (${s.longest.start}..${s.longest.end})`)
