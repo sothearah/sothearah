@@ -26,12 +26,12 @@
   <g style="animation-delay:.3s" class="fade">
     <text x="82.5" y="81" class="num">19</text>
     <text x="82.5" y="140" class="lbl" style="font-weight:700;fill:#f9a8d4">Current Streak</text>
-    <text x="82.5" y="164" class="date">Dec 13 - Dec 31</text>
+    <text x="82.5" y="164" class="date">Dec 13, 2026 - Dec 31, 2026</text>
   </g>
   
   <g style="animation-delay:0.6s" class="fade">
     <text x="247.5" y="70" class="num">19</text>
     <text x="247.5" y="106" class="lbl">Longest Streak</text>
-    <text x="247.5" y="136" class="date">Dec 13 - Dec 31</text>
+    <text x="247.5" y="136" class="date">Dec 13, 2026 - Dec 31, 2026</text>
   </g>
 </svg>
